@@ -2,10 +2,11 @@
 
 #include <string>
 
+
 using namespace std;
 
 CampusCompass::CampusCompass() {
-    // initialize your object
+    
 }
 
 bool CampusCompass::ParseCSV(const string &edges_filepath, const string &classes_filepath) {

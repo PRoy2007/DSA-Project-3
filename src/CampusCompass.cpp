@@ -59,3 +59,60 @@ bool CampusCompass::ParseCommand(const string &command) {
 
     return is_valid;
 }
+
+// graph stuff
+
+bool CampusCompass::toggleEdgeClosure(int numEdges, vector<pair<string, string>> edges) {
+
+    return false;
+}
+
+int CampusCompass::checkEdgeStats(pair<string, string>) {
+    return 0;
+}
+
+bool CampusCompass::isConnected(string start, string end) {
+    return false;
+}
+
+// student stuff
+
+bool CampusCompass::insertStudent(string studentID, string residenceID, int numClasses, vector<string>) {
+    return false;
+}
+bool CampusCompass::removeStudent(string studentID) {
+    return false;
+}
+
+bool CampusCompass::dropClass(string studentID, string classCode) {
+    return false;
+}
+
+bool CampusCompass::replaceClass(string studentID, string oldClassCode, string newClassCode) {
+    return false;
+}
+
+bool CampusCompass::removeClass(string classCode) {
+    return false;
+}
+
+// graph + student stuff
+vector<pair<string, int>> getShortestEdges(string studentID) {
+    vector<pair<string, int>> shorestEdges;
+    return;
+}
+
+void CampusCompass::printShortestEdge(string studentID) {
+
+}
+
+int getStudentZone(string studentID) {
+
+    return 0;
+}
+
+void CampusCompass::printStudentZone(string studentID) {
+
+}
+
+

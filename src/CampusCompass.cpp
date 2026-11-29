@@ -1,8 +1,9 @@
 #include "CampusCompass.h"
 #include <fstream>
-#include "iostream"
+#include <iostream>
 #include <sstream>
 #include <algorithm>
+#include <regex>
 
 
 using namespace std;
@@ -54,10 +55,37 @@ bool CampusCompass::ParseCSV(const string &edges_filepath, const string &classes
     return true;
 }
 
+vector<string> isValidCommand(const string &command) {
+    regex validName = regex("^[A-Za-z\\s]+$");
+    regex validUFID = regex("^[0-9]{8}$");
+    regex validNthNode = regex("^[0-9]$");
+
+    vector<string> commandPieces;
+    istringstream fullCommand(command);
+    string holder;
+    while(getline(fullCommand, holder, ' ')) {
+        commandPieces.push_back(holder);
+    }
+    
+    
+    
+    
+    return commandPieces;
+}
+
+//list of functions: insert, remove, dropClass, replaceClass, removeClass, toggleEdgesClosure, checkEdgeStatus, isConnected, printShortestEdges, printStudentZone
 bool CampusCompass::ParseCommand(const string &command) { // the main func will look like init graph, load cvs, parsecommand in loop if commade == something -> break loop
     // do whatever regex you need to parse validity
     // hint: return a boolean for validation when testing. For example:
     bool is_valid = true; // replace with your actual validity checking
+    //---------//
+    int numCommands = 0;
+    cin >> numCommands;
+    for(int i = 0; i < numCommands; i++) {
+        vector<string> commandPieces;
+
+    }
+    
 
     return is_valid;
 }
@@ -81,8 +109,8 @@ bool CampusCompass::isConnected(string start, string end) {
 
 // student stuff
 
-bool CampusCompass::insertStudent(string studentID, string residenceID, int numClasses, vector<string> classes) {
-    auto [iterator, isInserted] = this->students.emplace(studentID, make_tuple(residenceID, numClasses, classes));
+bool CampusCompass::insertStudent(string studentID, string name, string residenceID, int numClasses, vector<string> classes) {
+    auto [iterator, isInserted] = students.emplace(studentID, make_tuple(name, residenceID, numClasses, classes));
 
     return isInserted;
 }
@@ -127,8 +155,8 @@ int CampusCompass::removeClass(string classCode) {
 
 // graph + student stuff
 vector<pair<string, int>> getShortestEdges(string studentID) {
-    vector<pair<string, int>> shorestEdges;
-    return;
+    vector<pair<string, int>>  shorestEdges(4, make_pair("dpf", 4));
+    return shorestEdges;
 }
 
 void CampusCompass::printShortestEdge(string studentID) {

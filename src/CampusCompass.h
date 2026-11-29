@@ -26,6 +26,7 @@ public:
     CampusCompass(); // constructor
     bool ParseCSV(const string &edges_filepath, const string &classes_filepath);
     bool ParseCommand(const string &command);
+    vector<string> isValidCommand(const string &command);
     
     //graph commands
     bool toggleEdgeClosure(int numEdges, vector<pair<string, string>> edges);
@@ -33,7 +34,7 @@ public:
     bool isConnected(string start, string end); // I expect this to be difficult
 
     //student commands
-    bool insertStudent(string studentID, string residenceID, int numClasses, vector<string>);
+    bool insertStudent(string studentID, string name, string residenceID, int numClasses, vector<string>);
     bool removeStudent(string studentID);
     bool dropClass(string studentID, string classCode);
     bool replaceClass(string studentID, string oldClassCode, string newClassCode);

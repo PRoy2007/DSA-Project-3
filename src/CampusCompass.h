@@ -1,7 +1,6 @@
 #pragma once
 #include <string>
 #include <vector>
-#include <unordered_map>
 #include <map> // so we can iterate through students when removing classes
 
 using namespace std;
@@ -9,19 +8,19 @@ using namespace std;
 class CampusCompass {
 private:
     // pair<location_id1, loactiton_id2> tuple<name1, name2, time/weigt, open>
-    unordered_map<pair<int,int>, tuple<string, string, int, bool>> edgeList;
+    map<pair<string,string>, tuple<string, string, int, bool>> edgeList;
     // classcode, locaionID, start time, end time
-    unordered_map<string, tuple<int, int, int>> Allclasses;
+    map<string, tuple<string, string, string>> Allclasses;
     // studentID, tuple<name, residenceID, # classes, vector<class codes>
-    map<int, tuple<string, int, int, vector<string>>> students; // this is lowkey a disgusting variable. may change
+    map<string, tuple<string, string, int, vector<string>>> students; 
     
     
-    vector<pair<int, int>> getShortestEdges(int studentID); // pair<classcode, time>
+    vector<pair<string, int>> getShortestEdges(string studentID); // pair<classcode, time>
 
     // cost of MST. minimum-cost set of edges required 
     // to connect their residence and all their accesible classes' 
     // locations, based on their shortest-path routes. will only test valid subgraphs
-    int getStudentZone(int studentID);
+    int getStudentZone(string studentID);
 public:
     // Think about what helper functions you will need in the algorithm
     CampusCompass(); // constructor
@@ -29,20 +28,20 @@ public:
     bool ParseCommand(const string &command);
     
     //graph commands
-    bool toggleEdgeClosure(int numEdges, vector<pair<int, int>> edges);
-    int checkEdgeStats(pair<int, int>); // 0:open, 1:closed, 3:DNE
-    bool isConnected(int start, int end); // I expect this to be difficult
+    bool toggleEdgeClosure(int numEdges, vector<pair<string, string>> edges);
+    int checkEdgeStats(pair<string, string>); // 0:open, 1:closed, 3:DNE
+    bool isConnected(string start, string end); // I expect this to be difficult
 
     //student commands
-    bool insertStudent(int studentID, int residenceID, int numClasses, vector<string>);
-    bool removeStudent(int studentID);
-    bool dropClass(int studentID, string classCode);
-    bool replaceClass(int studentID, string oldClassCode, string newClassCode);
-    bool removeClass(string classCode); //Removes a class CLASSCODE from the schedule for all students. remember "std::erase(vec, 2); // Removes all 2s; vec is now {1, 3, 4}"
+    bool insertStudent(string studentID, string residenceID, int numClasses, vector<string>);
+    bool removeStudent(string studentID);
+    bool dropClass(string studentID, string classCode);
+    bool replaceClass(string studentID, string oldClassCode, string newClassCode);
+    bool removeClass(string classCode); //Removes a class CLASSCODE from the schedule for all students.
 
     //student+graph commands
-    void printShortestEdge(int studentID);
-    void printStudentZone(int studentID);
+    void printShortestEdge(string studentID);
+    void printStudentZone(string studentID);
 };
 
 

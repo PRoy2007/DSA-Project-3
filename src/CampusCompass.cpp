@@ -1,16 +1,54 @@
 #include "CampusCompass.h"
-
-#include <string>
-
+#include <fstream>
+#include "iostream"
+#include <sstream>
 
 using namespace std;
-
-CampusCompass::CampusCompass() {
-    
-}
+CampusCompass::CampusCompass() {}
 
 bool CampusCompass::ParseCSV(const string &edges_filepath, const string &classes_filepath) {
-    // return boolean based on whether parsing was successful or not
+    ifstream inputEdgeFile(edges_filepath);
+    string line;
+    getline(inputEdgeFile, line); //to discard first line as it's column headers
+
+    string locationID1;
+    string locationID2;
+    string name1;
+    string name2;
+    int weight;
+    
+    while(getline(inputEdgeFile, line)) {
+        istringstream inputString(line);
+        getline(inputString, locationID1, ',');
+        getline(inputString, locationID2, ',');
+        getline(inputString, name1, ',');
+        getline(inputString, name2, ',');
+        getline(inputString, line);
+        weight = stoi(line);
+        
+        pair<string, string> edgeCoord = make_pair(locationID1, locationID2);
+        this->edgeList.emplace(edgeCoord, make_tuple(name1, name2, weight, true));
+    }
+
+    ifstream inputClassFile(classes_filepath);
+    getline(inputClassFile, line); //to discard first line as it's column headers
+
+    string classCode;
+    string locationID;
+    string startTime;
+    string endTime;
+
+    
+    while(getline(inputClassFile, line)) {
+        istringstream inputString(line);
+        getline(inputString, classCode, ',');
+        getline(inputString, locationID, ',');
+        getline(inputString, startTime, ',');
+        getline(inputString, endTime);
+     
+        this->Allclasses.emplace(classCode, make_tuple(locationID, startTime, endTime));
+    }
+
     return true;
 }
 

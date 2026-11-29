@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include <map> // so we can iterate through students when removing classes
+#include <map>
 
 using namespace std;
 
@@ -37,7 +37,7 @@ public:
     bool removeStudent(string studentID);
     bool dropClass(string studentID, string classCode);
     bool replaceClass(string studentID, string oldClassCode, string newClassCode);
-    bool removeClass(string classCode); //Removes a class CLASSCODE from the schedule for all students.
+    int removeClass(string classCode); //Removes a class CLASSCODE from the schedule for all students.
 
     //student+graph commands
     void printShortestEdge(string studentID);
@@ -51,5 +51,4 @@ order of implementation
 2. students 
 3. graph
 4. student+graph
-
 */

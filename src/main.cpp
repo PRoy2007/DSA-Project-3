@@ -8,20 +8,20 @@ int main() {
     CampusCompass compass;
 
     // ingest CSV data
-    //compass.ParseCSV("data/edges.csv", "data/classes.csv");
+    compass.ParseCSV("data/edges.csv", "data/classes.csv");
 
     // the below is example code for parsing commandline input
-    // int no_of_lines;
-    // string command;
-    // cin >> no_of_lines;
-    // cin.ignore(); // ignore newline that first cin left over
-    // for (int i = 0; i < no_of_lines; i++) {
-    //     getline(cin, command);
-
-    //     // parse your commands however you see fit
-    //     compass.ParseCommand(command);
-    string test;
-    getline(cin, test);
-    cout << test;
+    int no_of_lines;
+    string command;
+    cin >> no_of_lines;
+    cin.ignore(); // ignore newline that first cin left over
+    for (int i = 0; i < no_of_lines; i++) {
+        getline(cin, command);
+        compass.ParseCommand(command);
+    }
+    return 0;
 }
 
+
+// cmake --build build-clang 
+// .\build-clang\Main.exe
